@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CNN Clone – Breaking News, Latest News and Videos" />
+  <title>CNN – Breaking News, Latest News and Videos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════ -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Primary navigation">
+      <div class="container navbar__inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="navbar__logo" aria-label="CNN Home">
+          <span class="navbar__logo-box">CNN</span>
+        </a>
+
+        <!-- Desktop nav links -->
+        <ul class="navbar__links" role="list">
+          <li><a href="#section-world"         class="navbar__link active">World</a></li>
+          <li><a href="#section-politics"      class="navbar__link">Politics</a></li>
+          <li><a href="#section-business"      class="navbar__link">Business</a></li>
+          <li><a href="#section-health"        class="navbar__link">Health</a></li>
+          <li><a href="#section-entertainment" class="navbar__link">Entertainment</a></li>
+          <li><a href="#section-technology"    class="navbar__link">Technology</a></li>
+          <li><a href="#section-sports"        class="navbar__link">Sports</a></li>
+        </ul>
+
+        <!-- Right controls -->
+        <div class="navbar__right">
+          <button class="navbar__search-btn" id="searchToggle" aria-label="Open search">
+            &#9906;
+          </button>
+          <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div><!-- /.navbar__inner -->
+    </nav>
+
+    <!-- Mobile slide-down menu -->
+    <div class="navbar__mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+      <a href="#section-world">World</a>
+      <a href="#section-politics">Politics</a>
+      <a href="#section-business">Business</a>
+      <a href="#section-health">Health</a>
+      <a href="#section-entertainment">Entertainment</a>
+      <a href="#section-technology">Technology</a>
+      <a href="#section-sports">Sports</a>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       BREAKING NEWS TICKER
+  ══════════════════════════════════════════════ -->
+  <section class="ticker" aria-label="Breaking news ticker">
+    <div class="ticker__label">
+      <span class="ticker__label-text">Breaking</span>
+    </div>
+    <div class="ticker__track-wrap">
+      <div class="ticker__track" id="tickerTrack">
+        <!-- JS injects duplicate items for seamless loop -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       HERO — FEATURED ARTICLE
+  ══════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Featured story" id="hero">
+    <div class="container">
+      <div class="hero__inner">
+
+        <!-- Main featured card (JS renders) -->
+        <article class="hero__main fade-in" id="heroMain" tabindex="0" role="article">
+          <!-- populated by JS -->
+        </article>
+
+        <!-- Sidebar top stories (JS renders) -->
+        <aside class="hero__sidebar" id="heroSidebar" aria-label="Top stories">
+          <!-- populated by JS -->
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       HOMEPAGE MAIN CONTENT
+  ══════════════════════════════════════════════ -->
+  <main class="homepage" id="main-content">
+    <div class="container">
+      <div class="homepage__layout">
+
+        <!-- ── Primary news feed ─────────────────── -->
+        <div class="news-feed">
+
+          <!-- World -->
+          <section id="section-world" aria-labelledby="heading-world" class="fade-in">
+            <div class="section-header">
+              <h2 class="section-header__title" id="heading-world">World</h2>
+              <a href="#section-world" class="section-header__link">More World ›</a>
+            </div>
+            <div class="news-grid" id="grid-world">
+              <!-- JS renders cards -->
+            </div>
+          </section>
+
+          <!-- Sports -->
+          <section id="section-sports" aria-labelledby="heading-sports" class="fade-in" style="margin-top:40px;">
+            <div class="section-header">
+              <h2 class="section-header__title" id="heading-sports">Sports</h2>
+              <a href="#section-sports" class="section-header__link">More Sports ›</a>
+            </div>
+            <div class="news-grid" id="grid-sports">
+              <!-- JS renders cards -->
+            </div>
+          </section>
+
+          <!-- Technology -->
+          <section id="section-technology" aria-labelledby="heading-technology" class="fade-in" style="margin-top:40px;">
+            <div class="section-header">
+              <h2 class="section-header__title" id="heading-technology">Technology</h2>
+              <a href="#section-technology" class="section-header__link">More Technology ›</a>
+            </div>
+            <div class="news-grid" id="grid-technology">
+              <!-- JS renders cards -->
+            </div>
+          </section>
+
+          <!-- Entertainment -->
+          <section id="section-entertainment" aria-labelledby="heading-entertainment" class="fade-in" style="margin-top:40px;">
+            <div class="section-header">
+              <h2 class="section-header__title" id="heading-entertainment">Entertainment</h2>
+              <a href="#section-entertainment" class="section-header__link">More Entertainment ›</a>
+            </div>
+            <div class="news-grid" id="grid-entertainment">
+              <!-- JS renders cards -->
+            </div>
+          </section>
+
+        </div><!-- /.news-feed -->
+
+        <!-- ── Sidebar ────────────────────────────── -->
+        <aside class="sidebar" aria-label="Sidebar">
+
+          <!-- Trending widget -->
+          <div class="widget">
+            <div class="widget__header">
+              <span class="widget__header-icon">&#9650;</span>
+              <h3 class="widget__header-title">Trending Now</h3>
+            </div>
+            <ol class="trending-list" id="trendingList">
+              <!-- JS renders items -->
+            </ol>
+          </div>
+
+          <!-- Live updates widget -->
+          <div class="widget">
+            <div class="widget__header">
+              <span class="widget__header-icon" style="color:#ff4444;">&#9679;</span>
+              <h3 class="widget__header-title">Live Updates</h3>
+            </div>
+            <div class="live-updates" id="liveUpdates">
+              <!-- JS renders items -->
+            </div>
+          </div>
+
+          <!-- Newsletter widget -->
+          <div class="widget">
+            <div class="widget__header">
+              <span class="widget__header-icon">&#9993;</span>
+              <h3 class="widget__header-title">CNN Newsletters</h3>
+            </div>
+            <div class="widget__newsletter">
+              <p>Get the day's top stories delivered to your inbox every morning.</p>
+              <input
+                type="email"
+                class="widget__newsletter-input"
+                placeholder="Enter your email address"
+                aria-label="Email address for newsletter"
+              />
+              <button class="widget__newsletter-btn" id="newsletterBtn">Subscribe</button>
+            </div>
+          </div>
+
+        </aside><!-- /.sidebar -->
+
+      </div><!-- /.homepage__layout -->
+    </div><!-- /.container -->
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       ARTICLE MODAL / READER VIEW
+  ══════════════════════════════════════════════ -->
+  <div id="articleModal" class="article-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="article-modal__backdrop" id="modalBackdrop"></div>
+    <div class="article-modal__panel">
+      <button class="article-modal__close" id="modalClose" aria-label="Close article">&#10005;</button>
+      <article class="article-page">
+        <div class="container">
+          <div class="article-page__layout">
+            <div class="article-main" id="articleContent">
+              <!-- JS populates -->
+            </div>
+            <aside class="sidebar" id="articleSidebar" aria-label="Related articles sidebar">
+              <!-- JS populates -->
+            </aside>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SEARCH OVERLAY
+  ══════════════════════════════════════════════ -->
+  <div class="search-overlay" id="searchOverlay" role="search" aria-label="Site search">
+    <div class="search-overlay__box">
+      <label class="sr-only" for="searchInput">Search CNN</label>
+      <input
+        type="search"
+        class="search-overlay__input"
+        id="searchInput"
+        placeholder="Search CNN..."
+        autocomplete="off"
+      />
+      <p class="search-overlay__hint">Press ESC to close</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Brand -->
+        <div class="footer__brand">
+          <a href="index.html" class="footer__brand-logo">CNN</a>
+          <p class="footer__brand-desc">
+            CNN is a multinational news-based pay television channel headquartered in Atlanta, Georgia. Delivering breaking news and analysis.
+          </p>
+        </div>
+
+        <!-- Sections -->
+        <div>
+          <h4 class="footer__col-title">Sections</h4>
+          <ul class="footer__col-links">
+            <li><a href="#section-world">World</a></li>
+            <li><a href="#section-politics">Politics</a></li>
+            <li><a href="#section-business">Business</a></li>
+            <li><a href="#section-health">Health</a></li>
+            <li><a href="#section-technology">Technology</a></li>
+            <li><a href="#section-sports">Sports</a></li>
+            <li><a href="#section-entertainment">Entertainment</a></li>
+          </ul>
+        </div>
+
+        <!-- Follow -->
+        <div>
+          <h4 class="footer__col-title">Follow CNN</h4>
+          <ul class="footer__col-links">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">X / Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">RSS Feeds</a></li>
+          </ul>
+        </div>
+
+        <!-- More -->
+        <div>
+          <h4 class="footer__col-title">More</h4>
+          <ul class="footer__col-links">
+            <li><a href="#">CNN Newsletters</a></li>
+            <li><a href="#">CNN Shop</a></li>
+            <li><a href="#">Podcasts</a></li>
+            <li><a href="#">CNN Underscored</a></li>
+            <li><a href="#">About CNN</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /.footer__grid -->
+
+      <div class="footer__bottom">
+        <p>&copy; 2025 Cable News Network. A Warner Bros. Discovery Company. All Rights Reserved.</p>
+        <nav class="footer__bottom-links" aria-label="Legal links">
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Settings</a>
+          <a href="#">AdChoices</a>
+        </nav>
+      </div>
+
+    </div><!-- /.container -->
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script>
+  (() => {
+    'use strict';
+
+    /* ─── Helpers ─────────────────────────────────────── */
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, html) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (html !== undefined) e.innerHTML = html;
+      return e;
+    };
+
+    const categorySlug = cat => cat.toLowerCase().replace(/\s+/g, '-');
+
+    const badgeClass = cat => {
+      const map = {
+        world: 'category-badge--world',
+        sports: 'category-badge--sports',
+        technology: 'category-badge--technology',
+        entertainment: 'category-badge--entertainment',
+        politics: 'category-badge--politics',
+        health: 'category-badge--health',
+        business: 'category-badge--business',
+      };
+      return `category-badge ${map[cat.toLowerCase()] || ''}`;
+    };
+
+    const timeAgo = index => {
+      const times = ['2 min ago','14 min ago','31 min ago','1 hr ago','2 hrs ago','3 hrs ago'];
+      return times[index % times.length];
+    };
+
+    /* ─── Ticker ───────────────────────────────────────── */
+    function buildTicker() {
+      const track = $('tickerTrack');
+      const items = [
+        newsData.featured,
+        ...newsData.articles
+      ].map(a => a.title);
+
+      // Duplicate for seamless loop
+      const all = [...items, ...items];
+      track.innerHTML = all.map(t =>
+        `<span class="ticker__item">${t}</span>`
+      ).join('');
+
+      // Click a ticker item → open that article
+      track.querySelectorAll('.ticker__item').forEach((span, i) => {
+        const article = [newsData.featured, ...newsData.articles][i % (items.length)];
+        span.addEventListener('click', () => openArticle(article));
+      });
+    }
+
+    /* ─── Hero Featured ────────────────────────────────── */
+    function buildHero() {
+      const f = newsData.featured;
+      const main = $('heroMain');
+
+      main.innerHTML = `
+        <img class="hero__img" src="${f.image}" alt="${f.title}" loading="eager" />
+        <div class="hero__overlay"></div>
+        <div class="hero__meta">
+          <div class="hero__badge">
+            <span class="${badgeClass(f.category)}">${f.category}</span>
+          </div>
+          <h1 class="hero__title">${f.title}</h1>
+          <p class="hero__desc">${f.description}</p>
+          <p class="hero__byline">CNN Staff &nbsp;·&nbsp; Just now</p>
+        </div>
+      `;
+      main.setAttribute('aria-label', f.title);
+      main.addEventListener('click', () => openArticle(f));
+
+      // Sidebar: first 4 regular articles
+      const sidebar = $('heroSidebar');
+      sidebar.innerHTML = '';
+      newsData.articles.slice(0, 4).forEach((a, i) => {
+        if (i > 0) sidebar.insertAdjacentHTML('beforeend', '<hr class="hero__sidebar-divider" />');
+        const item = el('article', 'hero__side-item');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('aria-label', a.title);
+        item.innerHTML = `
+          <img class="hero__side-img" src="${a.image}" alt="${a.title}" loading="lazy" />
+          <div>
+            <div class="hero__side-badge">
+              <span class="${badgeClass(a.category)}">${a.category}</span>
+            </div>
+            <h3 class="hero__side-title">${a.title}</h3>
+            <p class="hero__side-time">${timeAgo(i)}</p>
+          </div>
+        `;
+        item.addEventListener('click', () => openArticle(a));
+        item.addEventListener('keydown', e => { if (e.key === 'Enter') openArticle(a); });
+        sidebar.appendChild(item);
+      });
+    }
+
+    /* ─── News Card Factory ────────────────────────────── */
+    function createCard(article, wide = false) {
+      const card = el('article', `card${wide ? ' card--wide' : ''} fade-in`);
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', article.title);
+      card.innerHTML = `
+        <div class="card__img-wrap">
+          <img class="card__img" src="${article.image}" alt="${article.title}" loading="lazy" />
+          <div class="card__category-bar">
+            <span class="${badgeClass(article.category)}">${article.category}</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">${article.title}</h3>
+          <p class="card__desc">${article.description}</p>
+          <div class="card__footer">
+            <span>${timeAgo(Math.floor(Math.random() * 6))}</span>
+            <span class="card__footer-read">Read more ›</span>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', () => openArticle(article));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') openArticle(article); });
+      return card;
+    }
+
+    /* ─── News Grids ───────────────────────────────────── */
+    function buildGrids() {
+      const grids = {
+        world:         $('grid-world'),
+        sports:        $('grid-sports'),
+        technology:    $('grid-technology'),
+        entertainment: $('grid-entertainment'),
+      };
+
+      // Clear grids
+      Object.values(grids).forEach(g => g && (g.innerHTML = ''));
+
+      // Distribute articles by category
+      const byCategory = {};
+      newsData.articles.forEach(a => {
+        const key = a.category.toLowerCase();
+        if (!byCategory[key]) byCategory[key] = [];
+        byCategory[key].push(a);
+      });
+
+      Object.entries(grids).forEach(([cat, grid]) => {
+        if (!grid) return;
+        const arts = byCategory[cat] || [];
+
+        if (arts.length === 0) {
+          // Fallback: show placeholder message
+          grid.innerHTML = `<p style="color:var(--text-muted);font-size:.85rem;grid-column:1/-1;">No articles in this category yet.</p>`;
+          return;
+        }
+
+        arts.forEach((a, i) => {
+          // Make the first card wide if there are 3+ articles
+          const wide = i === 0 && arts.length >= 2;
+          grid.appendChild(createCard(a, wide));
+        });
+      });
+    }
+
+    /* ─── Trending Sidebar ─────────────────────────────── */
+    function buildTrending() {
+      const list = $('trendingList');
+      list.innerHTML = '';
+      const items = [...newsData.articles].reverse();
+      items.forEach((a, i) => {
+        const li = el('li', 'trending-item');
+        li.innerHTML = `
+          <span class="trending-item__num">${i + 1}</span>
+          <div>
+            <p class="trending-item__title">${a.title}</p>
+            <p class="trending-item__cat">${a.category} · ${timeAgo(i)}</p>
+          </div>
+        `;
+        li.addEventListener('click', () => openArticle(a));
+        list.appendChild(li);
+      });
+    }
+
+    /* ─── Live Updates Sidebar ─────────────────────────── */
+    function buildLiveUpdates() {
+      const container = $('liveUpdates');
+      const updates = [
+        { time: 'Just now',   text: 'UN Secretary-General calls for immediate ceasefire in conflict zone.' },
+        { time: '8 min ago',  text: 'Federal Reserve holds interest rates steady for third consecutive meeting.' },
+        { time: '22 min ago', text: 'SpaceX confirms successful docking of Crew Dragon with ISS.' },
+        { time: '45 min ago', text: 'WHO declares end to mpox public health emergency in West Africa.' },
+        { time: '1 hr ago',   text: 'G7 leaders agree on new framework for AI regulation and oversight.' },
+      ];
+      container.innerHTML = updates.map(u => `
+        <div class="live-update">
+          <p class="live-update__time">${u.time}</p>
+          <p class="live-update__text">${u.text}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ─── Article Modal ────────────────────────────────── */
+    function openArticle(article) {
+      const modal   = $('articleModal');
+      const content = $('articleContent');
+      const sidebar = $('articleSidebar');
+
+      // Related: 3 random other articles
+      const related = newsData.articles
+        .filter(a => a.id !== article.id)
+        .slice(0, 3);
+
+      content.innerHTML = `
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__sep">›</span>
+          <a href="#section-${categorySlug(article.category)}">${article.category}</a>
+          <span class="breadcrumb__sep">›</span>
+          <span>${article.title.slice(0, 40)}…</span>
+        </nav>
+
+        <header class="article__header">
+          <div class="article__category">
+            <span class="${badgeClass(article.category)}">${article.category}</span>
+          </div>
+          <h1 class="article__title" id="modalTitle">${article.title}</h1>
+          <p class="article__dek">${article.description}</p>
+
+          <div class="article__byline">
+            <div class="article__byline-avatar" style="background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">&#128100;</div>
+            <div>
+              <p class="article__byline-name">CNN Staff Reporter</p>
+              <p class="article__byline-meta">Updated ${new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})} · 4 min read</p>
+            </div>
+            <div class="article__share" aria-label="Share article">
+              <button class="article__share-btn" title="Share on Facebook" aria-label="Share on Facebook">&#x1F426;</button>
+              <button class="article__share-btn" title="Share on X" aria-label="Share on X">&#120143;</button>
+              <button class="article__share-btn" title="Copy link" aria-label="Copy link">&#128279;</button>
+            </div>
+          </div>
+        </header>
+
+        <figure>
+          <div class="article__hero-img-wrap">
+            <img class="article__hero-img" src="${article.image}" alt="${article.title}" />
+          </div>
+          <figcaption class="article__img-caption">
+            File photo. &copy; ${new Date().getFullYear()} Getty Images
+          </figcaption>
+        </figure>
+
+        <div class="article__body">
+          ${article.content.split('\n\n').map(p => `<p>${p.trim()}</p>`).join('')}
+        </div>
+
+        <div class="article__tags" aria-label="Article tags">
+          <span class="article__tag">${article.category}</span>
+          <span class="article__tag">Breaking News</span>
+          <span class="article__tag">CNN Exclusive</span>
+          <span class="article__tag">2025</span>
+        </div>
+
+        ${related.length ? `
+        <section class="related" aria-labelledby="related-heading">
+          <div class="section-header">
+            <h2 class="section-header__title" id="related-heading">Related Stories</h2>
+          </div>
+          <div class="related__grid">
+            ${related.map(r => `
+              <article class="card" tabindex="0" aria-label="${r.title}" data-id="${r.id}" style="cursor:pointer">
+                <div class="card__img-wrap">
+                  <img class="card__img" src="${r.image}" alt="${r.title}" loading="lazy"/>
+                  <div class="card__category-bar">
+                    <span class="${badgeClass(r.category)}">${r.category}</span>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title">${r.title}</h3>
+                  <div class="card__footer"><span class="card__footer-read">Read more ›</span></div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>` : ''}
+      `;
+
+      // Related card clicks inside modal
+      content.querySelectorAll('.related__grid .card').forEach(card => {
+        const id = card.dataset.id;
+        const target = newsData.articles.find(a => a.id === id) || newsData.featured;
+        card.addEventListener('click', () => openArticle(target));
+      });
+
+      // Sidebar inside modal
+      sidebar.innerHTML = `
+        <div class="widget">
+          <div class="widget__header">
+            <span class="widget__header-icon">&#9650;</span>
+            <h3 class="widget__header-title">Trending Now</h3>
+          </div>
+          <ol class="trending-list">
+            ${newsData.articles.slice(0,5).map((a,i) => `
+              <li class="trending-item" data-id="${a.id}" tabindex="0" style="cursor:pointer">
+                <span class="trending-item__num">${i+1}</span>
+                <div>
+                  <p class="trending-item__title">${a.title}</p>
+                  <p class="trending-item__cat">${a.category}</p>
+                </div>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+      `;
+
+      sidebar.querySelectorAll('.trending-item').forEach(item => {
+        const target = newsData.articles.find(a => a.id === item.dataset.id);
+        if (target) item.addEventListener('click', () => openArticle(target));
+      });
+
+      // Show modal
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.article-modal__panel').scrollTop = 0;
+      $('modalClose').focus();
+    }
+
+    function closeArticle() {
+      const modal = $('articleModal');
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    /* ─── Scroll Fade-in Observer ──────────────────────── */
+    function initScrollObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    }
+
+    /* ─── Hamburger Menu ───────────────────────────────── */
+    function initHamburger() {
+      const btn  = $('hamburgerBtn');
+      const menu = $('mobileMenu');
+
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      // Close on link click
+      menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /* ─── Search Overlay ───────────────────────────────── */
+    function initSearch() {
+      const overlay = $('searchOverlay');
+      const input   = $('searchInput');
+
+      $('searchToggle').addEventListener('click', () => {
+        overlay.classList.toggle('open');
+        if (overlay.classList.contains('open')) input.focus();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          overlay.classList.remove('open');
+          $('articleModal').hidden || closeArticle();
+        }
+      });
+    }
+
+    /* ─── Modal Events ─────────────────────────────────── */
+    function initModal() {
+      $('modalClose').addEventListener('click', closeArticle);
+      $('modalBackdrop').addEventListener('click', closeArticle);
+
+      // Trap focus inside modal when open
+      $('articleModal').addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeArticle();
+      });
+    }
+
+    /* ─── Newsletter ───────────────────────────────────── */
+    function initNewsletter() {
+      $('newsletterBtn').addEventListener('click', () => {
+        const input = document.querySelector('.widget__newsletter-input');
+        const email = input.value.trim();
+        if (!email || !email.includes('@')) {
+          input.style.borderColor = 'var(--red)';
+          input.placeholder = 'Please enter a valid email';
+          return;
+        }
+        $('newsletterBtn').textContent = '✓ Subscribed!';
+        $('newsletterBtn').style.background = '#2ecc71';
+        $('newsletterBtn').disabled = true;
+        input.value = '';
+      });
+    }
+
+    /* ─── Active Nav Link on Scroll ────────────────────── */
+    function initNavHighlight() {
+      const sections = document.querySelectorAll('section[id]');
+      const links    = document.querySelectorAll('.navbar__link');
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.navbar__link[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+
+      sections.forEach(s => observer.observe(s));
+    }
+
+    /* ─── Boot ─────────────────────────────────────────── */
+    function init() {
+      buildTicker();
+      buildHero();
+      buildGrids();
+      buildTrending();
+      buildLiveUpdates();
+      initScrollObserver();
+      initHamburger();
+      initSearch();
+      initModal();
+      initNewsletter();
+      initNavHighlight();
+
+      // Re-run observer after dynamic content inserted
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight) el.classList.add('visible');
+        });
+      });
+    }
+
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', init)
+      : init();
+
+  })();
+  </script>
+
+  <!-- Modal inline styles (keeps a single CSS file clean) -->
+  <style>
+    .article-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .article-modal[hidden] { display: none; }
+
+    .article-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.65);
+      cursor: pointer;
+    }
+    .article-modal__panel {
+      position: relative;
+      z-index: 1;
+      background: var(--bg);
+      width: 100%;
+      max-width: 1100px;
+      max-height: 100vh;
+      overflow-y: auto;
+      border-radius: 6px 6px 0 0;
+      margin-top: 40px;
+      box-shadow: 0 -4px 40px rgba(0,0,0,.3);
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .article-modal__close {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--white);
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border: none;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .article-modal__close:hover { background: var(--red); }
+
+    @media (max-width: 600px) {
+      .article-modal__panel { margin-top: 0; border-radius: 0; }
+    }
+  </style>
+
+</body>
+</html>
